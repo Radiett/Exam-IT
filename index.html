@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeritaKita - Portal Berita Terpercaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-50">
+  
+  <!-- Navbar -->
+  <header class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-newspaper text-blue-600 text-2xl"></i>
+            <h1 class="font-bold text-2xl text-blue-600">Berita<span class="text-blue-800">Kita</span></h1>
+          </div>
+          <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+
+        <nav id="mainNav" class="hidden md:flex gap-6 text-gray-700 font-medium">
+          <a href="#" class="nav-link active"><i class="fas fa-home mr-1"></i> Home</a>
+          <a href="#" class="nav-link"><i class="fas fa-fire mr-1"></i> Trending</a>
+          <a href="#" class="nav-link"><i class="fas fa-landmark mr-1"></i> Politik</a>
+          <a href="#" class="nav-link"><i class="fas fa-futbol mr-1"></i> Olahraga</a>
+          <a href="#" class="nav-link"><i class="fas fa-microchip mr-1"></i> Teknologi</a>
+          <a href="#" class="nav-link"><i class="fas fa-heartbeat mr-1"></i> Kesehatan</a>
+        </nav>
+
+        <div class="relative">
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Cari berita..." 
+            class="border border-gray-300 rounded-full px-4 py-2 pl-10 w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breaking News -->
+  <div class="bg-red-600 text-white py-2">
+    <div class="container mx-auto px-4 flex items-center">
+      <span class="bg-white text-red-600 font-bold px-3 py-1 rounded mr-3">BREAKING</span>
+      <marquee behavior="scroll" direction="left" class="text-sm">
+        <span class="mr-10">Pemerintah Umumkan Kebijakan Baru untuk UMKM - </span>
+        <span class="mr-10">Timnas Indonesia Siap Hadapi Piala Asia - </span>
+        <span class="mr-10">Teknologi 5G Resmi Diluncurkan di Indonesia</span>
+      </marquee>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="container mx-auto px-4 py-6">
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden transition-all duration-300 hover:shadow-2xl">
+      <div class="relative">
+        <img id="heroImage" src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Hero Image" class="w-full h-72 md:h-96 object-cover">
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-5 text-white">
+          <span class="bg-blue-600 text-xs font-semibold px-2 py-1 rounded-md">TERBARU</span>
+          <h2 id="heroTitle" class="font-bold text-2xl md:text-3xl mt-2">Pemerintah Luncurkan Program Bantuan Sosial untuk Masyarakat Terdampak</h2>
+          <p id="heroDesc" class="text-gray-200 mt-2 line-clamp-2">Program bantuan sosial ini diharapkan dapat meringankan beban masyarakat yang terdampak kenaikan harga bahan pokok. Bantuan akan disalurkan secara bertahap mulai bulan depan.</p>
+          <div class="flex items-center mt-4 text-sm">
+            <span class="flex items-center mr-4">
+              <i class="far fa-calendar mr-1"></i> 15 Jan 2025
+            </span>
+            <span class="flex items-center">
+              <i class="far fa-clock mr-1"></i> 5 menit baca
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategori -->
+  <section class="container mx-auto px-4 py-4">
+    <div class="flex overflow-x-auto pb-2 gap-2 scrollbar-hide">
+      <button class="category-btn active">Semua</button>
+      <button class="category-btn">Politik</button>
+      <button class="category-btn">Ekonomi</button>
+      <button class="category-btn">Olahraga</button>
+      <button class="category-btn">Teknologi</button>
+      <button class="category-btn">Hiburan</button>
+      <button class="category-btn">Kesehatan</button>
+      <button class="category-btn">Pendidikan</button>
+    </div>
+  </section>
+
+  <!-- Daftar Berita -->
+  <section class="container mx-auto px-4 py-6">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Berita Terbaru</h2>
+      <div class="flex items-center gap-2">
+        <span class="text-gray-600 text-sm">Urutkan:</span>
+        <select class="border border-gray-300 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+          <option>Terbaru</option>
+          <option>Terpopuler</option>
+          <option>Trending</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Kartu Berita 1 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Pembangunan Infrastruktur" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Politik</span>
+          <h3 class="news-title">Pemerintah Umumkan Rencana Pembangunan Infrastruktur Baru</h3>
+          <p class="news-excerpt">Pemerintah mengumumkan rencana pembangunan infrastruktur senilai Rp 150 triliun yang akan dimulai tahun depan. Proyek ini diharapkan dapat menciptakan lapangan kerja baru.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 14 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 3 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Berita 2 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Teknologi AI" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Teknologi</span>
+          <h3 class="news-title">Teknologi AI Mulai Diterapkan di Sektor Kesehatan Indonesia</h3>
+          <p class="news-excerpt">Beberapa rumah sakit di Indonesia mulai menerapkan teknologi Artificial Intelligence untuk membantu diagnosis penyakit. Inovasi ini diharapkan meningkatkan akurasi diagnosis.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 14 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 4 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Berita 3 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Timnas Indonesia" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Olahraga</span>
+          <h3 class="news-title">Timnas Indonesia Siap Hadapi Kualifikasi Piala Dunia 2026</h3>
+          <p class="news-excerpt">Pelatih Timnas Indonesia menyatakan kesiapan timnya menghadapi laga kualifikasi Piala Dunia 2026. Beberapa pemain baru dipanggil untuk memperkuat skuad.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 13 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 2 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Berita 4 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Harga Bahan Pokok" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Ekonomi</span>
+          <h3 class="news-title">Harga Bahan Pokok Mulai Stabil Setelah Intervensi Pemerintah</h3>
+          <p class="news-excerpt">Setelah berbagai intervensi pemerintah, harga beberapa bahan pokok mulai menunjukkan tanda-tanda stabilisasi. Masyarakat diharapkan tidak panik membeli.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 13 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 3 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Berita 5 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Festival Budaya" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Hiburan</span>
+          <h3 class="news-title">Festival Budaya Nusantara Digelar di Jakarta Akhir Pekan Ini</h3>
+          <p class="news-excerpt">Berbagai kesenian dan kuliner tradisional dari seluruh Indonesia akan ditampilkan dalam Festival Budaya Nusantara yang digelar di Jakarta akhir pekan ini.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 12 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 2 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Berita 6 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Penelitian Antibiotik" class="news-image">
+        <div class="news-content">
+          <span class="news-category">Kesehatan</span>
+          <h3 class="news-title">Peneliti Temukan Cara Baru Atasi Resistensi Antibiotik</h3>
+          <p class="news-excerpt">Tim peneliti dari universitas ternama Indonesia berhasil menemukan cara baru untuk mengatasi masalah resistensi antibiotik yang semakin mengkhawatirkan.</p>
+          <div class="news-meta">
+            <span class="news-date"><i class="far fa-calendar mr-1"></i> 12 Jan 2025</span>
+            <span class="news-read-time"><i class="far fa-clock mr-1"></i> 5 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center mt-10">
+      <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 flex items-center gap-2">
+        <i class="fas fa-plus"></i> Muat Lebih Banyak
+      </button>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="bg-blue-600 mt-12 py-10">
+    <div class="container mx-auto px-4 text-center text-white">
+      <h2 class="text-2xl font-bold mb-2">Dapatkan Update Berita Terbaru</h2>
+      <p class="mb-6 max-w-2xl mx-auto">Berlangganan newsletter kami dan dapatkan berita terbaru langsung ke email Anda setiap hari.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-2 max-w-md mx-auto">
+        <input 
+          type="email" 
+          placeholder="Alamat email Anda" 
+          class="px-4 py-3 rounded-lg flex-grow text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
+        />
+        <button class="bg-blue-800 hover:bg-blue-900 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+          Berlangganan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white pt-10 pb-6">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fas fa-newspaper text-blue-400 text-2xl"></i>
+            <h2 class="font-bold text-xl">Berita<span class="text-blue-400">Kita</span></h2>
+          </div>
+          <p class="text-gray-400 mb-4">Portal berita terpercaya yang menyajikan informasi terkini dan terpercaya untuk masyarakat Indonesia.</p>
+          <div class="flex gap-3">
+            <a href="#" class="bg-gray-700 hover:bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center transition duration-300">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="bg-gray-700 hover:bg-blue-400 w-8 h-8 rounded-full flex items-center justify-center transition duration-300">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="bg-gray-700 hover:bg-pink-600 w-8 h-8 rounded-full flex items-center justify-center transition duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="bg-gray-700 hover:bg-red-600 w-8 h-8 rounded-full flex items-center justify-center transition duration-300">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+    
+        <div>
+        <nav id="mainNav" class="hidden md:flex gap-6 text-gray-700 font-medium">
+  <a data-category="home" class="nav-link active"><i class="fas fa-home mr-1"></i> Home</a>
+  <a data-category="trending" class="nav-link"><i class="fas fa-fire mr-1"></i> Trending</a>
+  <a data-category="politics" class="nav-link"><i class="fas fa-landmark mr-1"></i> Politik</a>
+  <a data-category="sports" class="nav-link"><i class="fas fa-futbol mr-1"></i> Olahraga</a>
+  <a data-category="technology" class="nav-link"><i class="fas fa-microchip mr-1"></i> Teknologi</a>
+  <a data-category="health" class="nav-link"><i class="fas fa-heartbeat mr-1"></i> Kesehatan</a>
+</nav>
+
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-4">Perusahaan</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition duration-300">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-white transition duration-300">Redaksi</a></li>
+            <li><a href="#" class="hover:text-white transition duration-300">Karir</a></li>
+            <li><a href="#" class="hover:text-white transition duration-300">Iklan</a></li>
+            <li><a href="#" class="hover:text-white transition duration-300">Kontak</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-4">Kontak</h3>
+          <ul class="space-y-3 text-gray-400">
+            <li class="flex items-start gap-2">
+              <i class="fas fa-map-marker-alt mt-1 text-blue-400"></i>
+              <span>Jl. Merdeka No. 123, Jakarta Pusat</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fas fa-phone text-blue-400"></i>
+              <span>(021) 1234-5678</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fas fa-envelope text-blue-400"></i>
+              <span>info@beritakita.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+        <p>© 2025 BeritaKita — Portal Berita Indonesia. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+ <script src="script.js"></script>
+
+</body>
+</html>
